@@ -1,0 +1,4 @@
+kit/
+kit-tmp/
+__pycache__/
+*.pyc
