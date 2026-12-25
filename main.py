@@ -38,17 +38,17 @@ MAX_MULT = 4.0
 MIN_BUYERS = 2               # distinct non-creator buyer wallets
 BUY_DOMINANCE = 2.0          # cumulative buy SOL >= this x sell SOL
 MAX_AGE_SLOTS = 1500         # sniper window only (~10 minutes)
-STAKE_CAP = SOL // 20        # 0.05 SOL ceiling; harness cap usually binds
+STAKE_CAP = SOL * 8 // 100   # 0.08 SOL ceiling; harness cap usually binds
 MIN_STAKE = SOL * 11 // 1000  # 0.011 SOL floor, above the round-trip bar
 BUY_SLIPPAGE_BPS = 3000
 SELL_SLIPPAGE_BPS = 5000
 
 # Mechanical exits.
-TAKE_PROFIT = 2.20
+TAKE_PROFIT = 4.00           # dev tuning: the right tail pays for the cuts
 STOP_LOSS = 0.75
 TRAIL_ARM = 1.60             # peak multiple that arms the trailing stop
 TRAIL_DROP = 0.80            # sell at 80% of peak once armed
-MAX_HOLD_SLOTS = 450         # ~3 minute hard time stop
+MAX_HOLD_SLOTS = 600         # ~4 minute hard time stop (450/900 both worse)
 DEAD_SLOTS = 225             # no trades for ~90s: the tape is dead
 
 # Guardrail pacing over the ~6h window.
